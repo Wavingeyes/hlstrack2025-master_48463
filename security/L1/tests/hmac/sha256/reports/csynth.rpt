@@ -1,0 +1,610 @@
+
+
+================================================================
+== Synthesis Summary Report of 'test_hmac_sha256'
+================================================================
++ General Information: 
+    * Date:           Sat Nov  1 20:02:34 2025
+    * Version:        2024.2 (Build 5238294 on Nov  8 2024)
+    * Project:        hmac_sha256_test.prj
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg484-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +---------------------------------------------------------------------+------+-------+---------+-----------+----------+---------+------+----------+----------+----+-------------+-------------+-----+
+    |                               Modules                               | Issue|       | Latency |  Latency  | Iteration|         | Trip |          |          |    |             |             |     |
+    |                               & Loops                               | Type | Slack | (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|   BRAM   | DSP|      FF     |     LUT     | URAM|
+    +---------------------------------------------------------------------+------+-------+---------+-----------+----------+---------+------+----------+----------+----+-------------+-------------+-----+
+    |+ test_hmac_sha256                                                   |     -|   0.62|        -|          -|         -|        -|     -|        no|  88 (31%)|   -|  15723 (14%)|  12909 (24%)|    -|
+    | + hmacDataflow_32_64_256_32_64_sha256_wrapper_s*                    |     -|   0.62|        -|          -|         -|        -|     -|  dataflow|  88 (31%)|   -|  15718 (14%)|  12893 (24%)|    -|
+    |  + kpad_32_64_256_32_64_sha256_wrapper_s                            |     -|   6.39|        -|          -|         -|        -|     -|        no|         -|   -|    271 (~0%)|    1197 (2%)|    -|
+    |   o VITIS_LOOP_118_1                                                |     -|  13.50|        -|          -|        14|        -|     -|        no|         -|   -|            -|            -|    -|
+    |    + kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_120_2  |     -|   8.43|       10|    150.000|         -|       10|     -|        no|         -|   -|    263 (~0%)|     84 (~0%)|    -|
+    |     o VITIS_LOOP_120_2                                              |     -|  13.50|        8|    120.000|         2|        1|     8|       yes|         -|   -|            -|            -|    -|
+    |  + msgHash_32_64_256_32_64_sha256_wrapper_s*                        |     -|   0.62|        -|          -|         -|        -|     -|  dataflow|  45 (16%)|   -|    7262 (6%)|   5796 (10%)|    -|
+    |   + mergeKipad_32_64_256_64_s                                       |     -|   2.87|        -|          -|         -|        -|     -|        no|         -|   -|    1173 (1%)|     597 (1%)|    -|
+    |    o VITIS_LOOP_152_1                                               |     -|  13.50|        -|          -|         -|        -|     -|        no|         -|   -|            -|            -|    -|
+    |     + mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_162_2             |     -|   8.54|       18|    270.000|         -|       18|     -|        no|         -|   -|    520 (~0%)|     85 (~0%)|    -|
+    |      o VITIS_LOOP_162_2                                             |     -|  13.50|       16|    240.000|         2|        1|    16|       yes|         -|   -|            -|            -|    -|
+    |     + mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_171_3             |     -|   6.50|        -|          -|         -|        -|     -|        no|         -|   -|     67 (~0%)|    200 (~0%)|    -|
+    |      o VITIS_LOOP_171_3                                             |     -|  13.50|        -|          -|         2|        1|     -|       yes|         -|   -|            -|            -|    -|
+    |   + hash                                                            |     -|   0.62|        -|          -|         -|        -|     -|        no|  43 (15%)|   -|    5733 (5%)|    4974 (9%)|    -|
+    |    + sha256_top_32_256_s*                                           |     -|   0.62|        -|          -|         -|        -|     -|  dataflow|  43 (15%)|   -|    5727 (5%)|    4947 (9%)|    -|
+    |     + preProcessing                                                 |     -|   1.11|        -|          -|         -|        -|     -|        no|         -|   -|    1722 (1%)|    1429 (2%)|    -|
+    |      o LOOP_SHA256_GENENERATE_MAIN                                  |     -|  13.50|        -|          -|        41|        -|     -|        no|         -|   -|            -|            -|    -|
+    |       + preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS            |     -|   6.30|       18|    270.000|         -|       18|     -|        no|         -|   -|    559 (~0%)|    312 (~0%)|    -|
+    |        o LOOP_SHA256_GEN_FULL_BLKS                                  |     -|  13.50|       16|    240.000|        17|       16|     1|       yes|         -|   -|            -|            -|    -|
+    |       + preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE    |     -|   7.80|       16|    240.000|         -|       16|     -|        no|         -|   -|    454 (~0%)|     579 (1%)|    -|
+    |        o LOOP_SHA256_GEN_COPY_TAIL_AND_ONE                          |     -|  13.50|       14|    210.000|         2|        1|    14|       yes|         -|   -|            -|            -|    -|
+    |     + dup_strm                                                      |     -|   6.38|        6|     90.000|         -|        6|     -|        no|         -|   -|     16 (~0%)|    253 (~0%)|    -|
+    |      + dup_strm_Pipeline_VITIS_LOOP_506_1                           |     -|   6.38|        3|     45.000|         -|        3|     -|        no|         -|   -|      8 (~0%)|    119 (~0%)|    -|
+    |       o VITIS_LOOP_506_1                                            |     -|  13.50|        1|     15.000|         2|        1|     1|       yes|         -|   -|            -|            -|    -|
+    |     + generateMsgSchedule                                           |     -|   4.99|        -|          -|         -|        -|     -|        no|         -|   -|    1822 (1%)|     852 (1%)|    -|
+    |      o VITIS_LOOP_529_1                                             |     -|  13.50|        -|          -|         -|        -|     -|        no|         -|   -|            -|            -|    -|
+    |       o VITIS_LOOP_531_2                                            |     -|  13.50|        -|          -|        73|        -|     -|        no|         -|   -|            -|            -|    -|
+    |        + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16      |     -|   8.54|       18|    270.000|         -|       18|     -|        no|         -|   -|    552 (~0%)|    141 (~0%)|    -|
+    |         o LOOP_SHA256_PREPARE_WT16                                  |     -|  13.50|       16|    240.000|         2|        1|    16|       yes|         -|   -|            -|            -|    -|
+    |        + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64      |     -|   4.99|       50|    750.000|         -|       50|     -|        no|         -|   -|    555 (~0%)|    453 (~0%)|    -|
+    |         o LOOP_SHA256_PREPARE_WT64                                  |     -|  13.50|       48|    720.000|         2|        1|    48|       yes|         -|   -|            -|            -|    -|
+    |     + sha256Digest_256_s                                            |     -|   0.62|        -|          -|         -|        -|     -|        no|         -|   -|    1093 (1%)|    1694 (3%)|    -|
+    |      o LOOP_SHA256_DIGEST_MAIN                                      |     -|  13.50|        -|          -|        73|        -|     -|        no|         -|   -|            -|            -|    -|
+    |       o LOOP_SHA256_DIGEST_NBLK                                     |     -|  13.50|       71|  1.065e+03|        71|        -|     1|        no|         -|   -|            -|            -|    -|
+    |        + sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS     |     -|   0.62|       68|  1.020e+03|         -|       68|     -|        no|         -|   -|    637 (~0%)|    1375 (2%)|    -|
+    |         o LOOP_SHA256_UPDATE_64_ROUNDS                              |     -|  13.50|       66|    990.000|         4|        1|    64|       yes|         -|   -|            -|            -|    -|
+    |  + resHash_32_64_256_32_64_sha256_wrapper_s*                        |     -|   0.62|        -|          -|         -|        -|     -|  dataflow|  43 (15%)|   -|    7591 (7%)|   5490 (10%)|    -|
+    |   + mergeKopad_32_64_256_32_64_s                                    |     -|   6.23|        -|          -|         -|        -|     -|        no|         -|   -|    1561 (1%)|    310 (~0%)|    -|
+    |    o VITIS_LOOP_213_1                                               |     -|  13.50|        -|          -|        33|        -|     -|        no|         -|   -|            -|            -|    -|
+    |     + mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_220_2          |     -|   8.54|       18|    270.000|         -|       18|     -|        no|         -|   -|    520 (~0%)|     85 (~0%)|    -|
+    |      o VITIS_LOOP_220_2                                             |     -|  13.50|       16|    240.000|         2|        1|    16|       yes|         -|   -|            -|            -|    -|
+    |     + mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_226_3          |     -|   8.59|       10|    150.000|         -|       10|     -|        no|         -|   -|    263 (~0%)|     84 (~0%)|    -|
+    |      o VITIS_LOOP_226_3                                             |     -|  13.50|        8|    120.000|         2|        1|     8|       yes|         -|   -|            -|            -|    -|
+    |   + hash_1                                                          |     -|   0.62|        -|          -|         -|        -|     -|        no|  43 (15%)|   -|    5733 (5%)|    4974 (9%)|    -|
+    |    + sha256_top_32_256_s*                                           |     -|   0.62|        -|          -|         -|        -|     -|  dataflow|  43 (15%)|   -|    5727 (5%)|    4947 (9%)|    -|
+    |     + preProcessing                                                 |     -|   1.11|        -|          -|         -|        -|     -|        no|         -|   -|    1722 (1%)|    1429 (2%)|    -|
+    |      o LOOP_SHA256_GENENERATE_MAIN                                  |     -|  13.50|        -|          -|        41|        -|     -|        no|         -|   -|            -|            -|    -|
+    |       + preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS            |     -|   6.30|       18|    270.000|         -|       18|     -|        no|         -|   -|    559 (~0%)|    312 (~0%)|    -|
+    |        o LOOP_SHA256_GEN_FULL_BLKS                                  |     -|  13.50|       16|    240.000|        17|       16|     1|       yes|         -|   -|            -|            -|    -|
+    |       + preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE    |     -|   7.80|       16|    240.000|         -|       16|     -|        no|         -|   -|    454 (~0%)|     579 (1%)|    -|
+    |        o LOOP_SHA256_GEN_COPY_TAIL_AND_ONE                          |     -|  13.50|       14|    210.000|         2|        1|    14|       yes|         -|   -|            -|            -|    -|
+    |     + dup_strm                                                      |     -|   6.38|        6|     90.000|         -|        6|     -|        no|         -|   -|     16 (~0%)|    253 (~0%)|    -|
+    |      + dup_strm_Pipeline_VITIS_LOOP_506_1                           |     -|   6.38|        3|     45.000|         -|        3|     -|        no|         -|   -|      8 (~0%)|    119 (~0%)|    -|
+    |       o VITIS_LOOP_506_1                                            |     -|  13.50|        1|     15.000|         2|        1|     1|       yes|         -|   -|            -|            -|    -|
+    |     + generateMsgSchedule                                           |     -|   4.99|        -|          -|         -|        -|     -|        no|         -|   -|    1822 (1%)|     852 (1%)|    -|
+    |      o VITIS_LOOP_529_1                                             |     -|  13.50|        -|          -|         -|        -|     -|        no|         -|   -|            -|            -|    -|
+    |       o VITIS_LOOP_531_2                                            |     -|  13.50|        -|          -|        73|        -|     -|        no|         -|   -|            -|            -|    -|
+    |        + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16      |     -|   8.54|       18|    270.000|         -|       18|     -|        no|         -|   -|    552 (~0%)|    141 (~0%)|    -|
+    |         o LOOP_SHA256_PREPARE_WT16                                  |     -|  13.50|       16|    240.000|         2|        1|    16|       yes|         -|   -|            -|            -|    -|
+    |        + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64      |     -|   4.99|       50|    750.000|         -|       50|     -|        no|         -|   -|    555 (~0%)|    453 (~0%)|    -|
+    |         o LOOP_SHA256_PREPARE_WT64                                  |     -|  13.50|       48|    720.000|         2|        1|    48|       yes|         -|   -|            -|            -|    -|
+    |     + sha256Digest_256_s                                            |     -|   0.62|        -|          -|         -|        -|     -|        no|         -|   -|    1093 (1%)|    1694 (3%)|    -|
+    |      o LOOP_SHA256_DIGEST_MAIN                                      |     -|  13.50|        -|          -|        73|        -|     -|        no|         -|   -|            -|            -|    -|
+    |       o LOOP_SHA256_DIGEST_NBLK                                     |     -|  13.50|       71|  1.065e+03|        71|        -|     1|        no|         -|   -|            -|            -|    -|
+    |        + sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS     |     -|   0.62|       68|  1.020e+03|         -|       68|     -|        no|         -|   -|    637 (~0%)|    1375 (2%)|    -|
+    |         o LOOP_SHA256_UPDATE_64_ROUNDS                              |     -|  13.50|       66|    990.000|         4|        1|    64|       yes|         -|   -|            -|            -|    -|
+    +---------------------------------------------------------------------+------+-------+---------+-----------+----------+---------+------+----------+----------+----+-------------+-------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* AP_FIFO
++-----------+-----------+------------+
+| Interface | Direction | Data Width |
++-----------+-----------+------------+
+| eHshStrm  | out       | 1          |
+| eLenStrm  | in        | 1          |
+| hshStrm   | out       | 256        |
+| keyStrm   | in        | 32         |
+| lenStrm   | in        | 64         |
+| msgStrm   | in        | 32         |
++-----------+-----------+------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------------------+
+| Argument | Direction | Datatype                 |
++----------+-----------+--------------------------+
+| keyStrm  | in        | stream<ap_uint<32>, 0>&  |
+| msgStrm  | in        | stream<ap_uint<32>, 0>&  |
+| lenStrm  | in        | stream<ap_uint<64>, 0>&  |
+| eLenStrm | in        | stream<bool, 0>&         |
+| hshStrm  | out       | stream<ap_uint<256>, 0>& |
+| eHshStrm | out       | stream<bool, 0>&         |
++----------+-----------+--------------------------+
+
+* SW-to-HW Mapping
++----------+--------------+-----------+
+| Argument | HW Interface | HW Type   |
++----------+--------------+-----------+
+| keyStrm  | keyStrm      | interface |
+| msgStrm  | msgStrm      | interface |
+| lenStrm  | lenStrm      | interface |
+| eLenStrm | eLenStrm     | interface |
+| hshStrm  | hshStrm      | interface |
+| eHshStrm | eHshStrm     | interface |
++----------+--------------+-----------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+
+================================================================
+== Bind Op Report
+================================================================
++----------------------------------------------------------------------------------------------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| Name                                                                                                                                   | DSP | Pragma | Variable      | Op        | Impl                     | Latency |
++----------------------------------------------------------------------------------------------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| + test_hmac_sha256                                                                                                                     | 0   |        |               |           |                          |         |
+|  + hmacDataflow_32_64_256_32_64_sha256_wrapper_s                                                                                       | 0   |        |               |           |                          |         |
+|   + kpad_32_64_256_32_64_sha256_wrapper_s                                                                                              | 0   |        |               |           |                          |         |
+|     xor_ln131_fu_257_p2                                                                                                                |     |        | xor_ln131     | xor       | auto                     | 0       |
+|     xor_ln132_fu_263_p2                                                                                                                |     |        | xor_ln132     | xor       | auto                     | 0       |
+|     xor_ln131_1_fu_277_p2                                                                                                              |     |        | xor_ln131_1   | xor       | auto                     | 0       |
+|     xor_ln132_1_fu_283_p2                                                                                                              |     |        | xor_ln132_1   | xor       | auto                     | 0       |
+|     xor_ln131_2_fu_297_p2                                                                                                              |     |        | xor_ln131_2   | xor       | auto                     | 0       |
+|     xor_ln132_2_fu_303_p2                                                                                                              |     |        | xor_ln132_2   | xor       | auto                     | 0       |
+|     xor_ln131_3_fu_317_p2                                                                                                              |     |        | xor_ln131_3   | xor       | auto                     | 0       |
+|     xor_ln132_3_fu_323_p2                                                                                                              |     |        | xor_ln132_3   | xor       | auto                     | 0       |
+|     xor_ln131_4_fu_337_p2                                                                                                              |     |        | xor_ln131_4   | xor       | auto                     | 0       |
+|     xor_ln132_4_fu_343_p2                                                                                                              |     |        | xor_ln132_4   | xor       | auto                     | 0       |
+|     xor_ln131_5_fu_357_p2                                                                                                              |     |        | xor_ln131_5   | xor       | auto                     | 0       |
+|     xor_ln132_5_fu_363_p2                                                                                                              |     |        | xor_ln132_5   | xor       | auto                     | 0       |
+|     xor_ln131_6_fu_377_p2                                                                                                              |     |        | xor_ln131_6   | xor       | auto                     | 0       |
+|     xor_ln132_6_fu_383_p2                                                                                                              |     |        | xor_ln132_6   | xor       | auto                     | 0       |
+|     xor_ln131_7_fu_397_p2                                                                                                              |     |        | xor_ln131_7   | xor       | auto                     | 0       |
+|     xor_ln132_7_fu_403_p2                                                                                                              |     |        | xor_ln132_7   | xor       | auto                     | 0       |
+|     xor_ln131_8_fu_417_p2                                                                                                              |     |        | xor_ln131_8   | xor       | auto                     | 0       |
+|     xor_ln132_8_fu_423_p2                                                                                                              |     |        | xor_ln132_8   | xor       | auto                     | 0       |
+|     xor_ln131_9_fu_437_p2                                                                                                              |     |        | xor_ln131_9   | xor       | auto                     | 0       |
+|     xor_ln132_9_fu_443_p2                                                                                                              |     |        | xor_ln132_9   | xor       | auto                     | 0       |
+|     xor_ln131_10_fu_457_p2                                                                                                             |     |        | xor_ln131_10  | xor       | auto                     | 0       |
+|     xor_ln132_10_fu_463_p2                                                                                                             |     |        | xor_ln132_10  | xor       | auto                     | 0       |
+|     xor_ln131_11_fu_477_p2                                                                                                             |     |        | xor_ln131_11  | xor       | auto                     | 0       |
+|     xor_ln132_11_fu_483_p2                                                                                                             |     |        | xor_ln132_11  | xor       | auto                     | 0       |
+|     xor_ln131_12_fu_497_p2                                                                                                             |     |        | xor_ln131_12  | xor       | auto                     | 0       |
+|     xor_ln132_12_fu_503_p2                                                                                                             |     |        | xor_ln132_12  | xor       | auto                     | 0       |
+|     xor_ln131_13_fu_517_p2                                                                                                             |     |        | xor_ln131_13  | xor       | auto                     | 0       |
+|     xor_ln132_13_fu_523_p2                                                                                                             |     |        | xor_ln132_13  | xor       | auto                     | 0       |
+|     xor_ln131_14_fu_537_p2                                                                                                             |     |        | xor_ln131_14  | xor       | auto                     | 0       |
+|     xor_ln132_14_fu_543_p2                                                                                                             |     |        | xor_ln132_14  | xor       | auto                     | 0       |
+|     xor_ln131_15_fu_557_p2                                                                                                             |     |        | xor_ln131_15  | xor       | auto                     | 0       |
+|     xor_ln132_15_fu_563_p2                                                                                                             |     |        | xor_ln132_15  | xor       | auto                     | 0       |
+|     xor_ln131_16_fu_577_p2                                                                                                             |     |        | xor_ln131_16  | xor       | auto                     | 0       |
+|     xor_ln132_16_fu_583_p2                                                                                                             |     |        | xor_ln132_16  | xor       | auto                     | 0       |
+|     xor_ln131_17_fu_597_p2                                                                                                             |     |        | xor_ln131_17  | xor       | auto                     | 0       |
+|     xor_ln132_17_fu_603_p2                                                                                                             |     |        | xor_ln132_17  | xor       | auto                     | 0       |
+|     xor_ln131_18_fu_617_p2                                                                                                             |     |        | xor_ln131_18  | xor       | auto                     | 0       |
+|     xor_ln132_18_fu_623_p2                                                                                                             |     |        | xor_ln132_18  | xor       | auto                     | 0       |
+|     xor_ln131_19_fu_637_p2                                                                                                             |     |        | xor_ln131_19  | xor       | auto                     | 0       |
+|     xor_ln132_19_fu_643_p2                                                                                                             |     |        | xor_ln132_19  | xor       | auto                     | 0       |
+|     xor_ln131_20_fu_657_p2                                                                                                             |     |        | xor_ln131_20  | xor       | auto                     | 0       |
+|     xor_ln132_20_fu_663_p2                                                                                                             |     |        | xor_ln132_20  | xor       | auto                     | 0       |
+|     xor_ln131_21_fu_677_p2                                                                                                             |     |        | xor_ln131_21  | xor       | auto                     | 0       |
+|     xor_ln132_21_fu_683_p2                                                                                                             |     |        | xor_ln132_21  | xor       | auto                     | 0       |
+|     xor_ln131_22_fu_697_p2                                                                                                             |     |        | xor_ln131_22  | xor       | auto                     | 0       |
+|     xor_ln132_22_fu_703_p2                                                                                                             |     |        | xor_ln132_22  | xor       | auto                     | 0       |
+|     xor_ln131_23_fu_717_p2                                                                                                             |     |        | xor_ln131_23  | xor       | auto                     | 0       |
+|     xor_ln132_23_fu_723_p2                                                                                                             |     |        | xor_ln132_23  | xor       | auto                     | 0       |
+|     xor_ln131_24_fu_737_p2                                                                                                             |     |        | xor_ln131_24  | xor       | auto                     | 0       |
+|     xor_ln132_24_fu_743_p2                                                                                                             |     |        | xor_ln132_24  | xor       | auto                     | 0       |
+|     xor_ln131_25_fu_757_p2                                                                                                             |     |        | xor_ln131_25  | xor       | auto                     | 0       |
+|     xor_ln132_25_fu_763_p2                                                                                                             |     |        | xor_ln132_25  | xor       | auto                     | 0       |
+|     xor_ln131_26_fu_777_p2                                                                                                             |     |        | xor_ln131_26  | xor       | auto                     | 0       |
+|     xor_ln132_26_fu_783_p2                                                                                                             |     |        | xor_ln132_26  | xor       | auto                     | 0       |
+|     xor_ln131_27_fu_797_p2                                                                                                             |     |        | xor_ln131_27  | xor       | auto                     | 0       |
+|     xor_ln132_27_fu_803_p2                                                                                                             |     |        | xor_ln132_27  | xor       | auto                     | 0       |
+|     xor_ln131_28_fu_817_p2                                                                                                             |     |        | xor_ln131_28  | xor       | auto                     | 0       |
+|     xor_ln132_28_fu_823_p2                                                                                                             |     |        | xor_ln132_28  | xor       | auto                     | 0       |
+|     xor_ln131_29_fu_837_p2                                                                                                             |     |        | xor_ln131_29  | xor       | auto                     | 0       |
+|     xor_ln132_29_fu_843_p2                                                                                                             |     |        | xor_ln132_29  | xor       | auto                     | 0       |
+|     xor_ln131_30_fu_857_p2                                                                                                             |     |        | xor_ln131_30  | xor       | auto                     | 0       |
+|     xor_ln132_30_fu_863_p2                                                                                                             |     |        | xor_ln132_30  | xor       | auto                     | 0       |
+|     xor_ln131_31_fu_877_p2                                                                                                             |     |        | xor_ln131_31  | xor       | auto                     | 0       |
+|     xor_ln132_31_fu_883_p2                                                                                                             |     |        | xor_ln132_31  | xor       | auto                     | 0       |
+|     xor_ln131_32_fu_897_p2                                                                                                             |     |        | xor_ln131_32  | xor       | auto                     | 0       |
+|     xor_ln132_32_fu_903_p2                                                                                                             |     |        | xor_ln132_32  | xor       | auto                     | 0       |
+|     xor_ln131_33_fu_917_p2                                                                                                             |     |        | xor_ln131_33  | xor       | auto                     | 0       |
+|     xor_ln132_33_fu_923_p2                                                                                                             |     |        | xor_ln132_33  | xor       | auto                     | 0       |
+|     xor_ln131_34_fu_937_p2                                                                                                             |     |        | xor_ln131_34  | xor       | auto                     | 0       |
+|     xor_ln132_34_fu_943_p2                                                                                                             |     |        | xor_ln132_34  | xor       | auto                     | 0       |
+|     xor_ln131_35_fu_957_p2                                                                                                             |     |        | xor_ln131_35  | xor       | auto                     | 0       |
+|     xor_ln132_35_fu_963_p2                                                                                                             |     |        | xor_ln132_35  | xor       | auto                     | 0       |
+|     xor_ln131_36_fu_977_p2                                                                                                             |     |        | xor_ln131_36  | xor       | auto                     | 0       |
+|     xor_ln132_36_fu_983_p2                                                                                                             |     |        | xor_ln132_36  | xor       | auto                     | 0       |
+|     xor_ln131_37_fu_997_p2                                                                                                             |     |        | xor_ln131_37  | xor       | auto                     | 0       |
+|     xor_ln132_37_fu_1003_p2                                                                                                            |     |        | xor_ln132_37  | xor       | auto                     | 0       |
+|     xor_ln131_38_fu_1017_p2                                                                                                            |     |        | xor_ln131_38  | xor       | auto                     | 0       |
+|     xor_ln132_38_fu_1023_p2                                                                                                            |     |        | xor_ln132_38  | xor       | auto                     | 0       |
+|     xor_ln131_39_fu_1037_p2                                                                                                            |     |        | xor_ln131_39  | xor       | auto                     | 0       |
+|     xor_ln132_39_fu_1043_p2                                                                                                            |     |        | xor_ln132_39  | xor       | auto                     | 0       |
+|     xor_ln131_40_fu_1057_p2                                                                                                            |     |        | xor_ln131_40  | xor       | auto                     | 0       |
+|     xor_ln132_40_fu_1063_p2                                                                                                            |     |        | xor_ln132_40  | xor       | auto                     | 0       |
+|     xor_ln131_41_fu_1077_p2                                                                                                            |     |        | xor_ln131_41  | xor       | auto                     | 0       |
+|     xor_ln132_41_fu_1083_p2                                                                                                            |     |        | xor_ln132_41  | xor       | auto                     | 0       |
+|     xor_ln131_42_fu_1097_p2                                                                                                            |     |        | xor_ln131_42  | xor       | auto                     | 0       |
+|     xor_ln132_42_fu_1103_p2                                                                                                            |     |        | xor_ln132_42  | xor       | auto                     | 0       |
+|     xor_ln131_43_fu_1117_p2                                                                                                            |     |        | xor_ln131_43  | xor       | auto                     | 0       |
+|     xor_ln132_43_fu_1123_p2                                                                                                            |     |        | xor_ln132_43  | xor       | auto                     | 0       |
+|     xor_ln131_44_fu_1137_p2                                                                                                            |     |        | xor_ln131_44  | xor       | auto                     | 0       |
+|     xor_ln132_44_fu_1143_p2                                                                                                            |     |        | xor_ln132_44  | xor       | auto                     | 0       |
+|     xor_ln131_45_fu_1157_p2                                                                                                            |     |        | xor_ln131_45  | xor       | auto                     | 0       |
+|     xor_ln132_45_fu_1163_p2                                                                                                            |     |        | xor_ln132_45  | xor       | auto                     | 0       |
+|     xor_ln131_46_fu_1177_p2                                                                                                            |     |        | xor_ln131_46  | xor       | auto                     | 0       |
+|     xor_ln132_46_fu_1183_p2                                                                                                            |     |        | xor_ln132_46  | xor       | auto                     | 0       |
+|     xor_ln131_47_fu_1197_p2                                                                                                            |     |        | xor_ln131_47  | xor       | auto                     | 0       |
+|     xor_ln132_47_fu_1203_p2                                                                                                            |     |        | xor_ln132_47  | xor       | auto                     | 0       |
+|     xor_ln131_48_fu_1217_p2                                                                                                            |     |        | xor_ln131_48  | xor       | auto                     | 0       |
+|     xor_ln132_48_fu_1223_p2                                                                                                            |     |        | xor_ln132_48  | xor       | auto                     | 0       |
+|     xor_ln131_49_fu_1237_p2                                                                                                            |     |        | xor_ln131_49  | xor       | auto                     | 0       |
+|     xor_ln132_49_fu_1243_p2                                                                                                            |     |        | xor_ln132_49  | xor       | auto                     | 0       |
+|     xor_ln131_50_fu_1257_p2                                                                                                            |     |        | xor_ln131_50  | xor       | auto                     | 0       |
+|     xor_ln132_50_fu_1263_p2                                                                                                            |     |        | xor_ln132_50  | xor       | auto                     | 0       |
+|     xor_ln131_51_fu_1277_p2                                                                                                            |     |        | xor_ln131_51  | xor       | auto                     | 0       |
+|     xor_ln132_51_fu_1283_p2                                                                                                            |     |        | xor_ln132_51  | xor       | auto                     | 0       |
+|     xor_ln131_52_fu_1297_p2                                                                                                            |     |        | xor_ln131_52  | xor       | auto                     | 0       |
+|     xor_ln132_52_fu_1303_p2                                                                                                            |     |        | xor_ln132_52  | xor       | auto                     | 0       |
+|     xor_ln131_53_fu_1317_p2                                                                                                            |     |        | xor_ln131_53  | xor       | auto                     | 0       |
+|     xor_ln132_53_fu_1323_p2                                                                                                            |     |        | xor_ln132_53  | xor       | auto                     | 0       |
+|     xor_ln131_54_fu_1337_p2                                                                                                            |     |        | xor_ln131_54  | xor       | auto                     | 0       |
+|     xor_ln132_54_fu_1343_p2                                                                                                            |     |        | xor_ln132_54  | xor       | auto                     | 0       |
+|     xor_ln131_55_fu_1357_p2                                                                                                            |     |        | xor_ln131_55  | xor       | auto                     | 0       |
+|     xor_ln132_55_fu_1363_p2                                                                                                            |     |        | xor_ln132_55  | xor       | auto                     | 0       |
+|     xor_ln131_56_fu_1377_p2                                                                                                            |     |        | xor_ln131_56  | xor       | auto                     | 0       |
+|     xor_ln132_56_fu_1383_p2                                                                                                            |     |        | xor_ln132_56  | xor       | auto                     | 0       |
+|     xor_ln131_57_fu_1397_p2                                                                                                            |     |        | xor_ln131_57  | xor       | auto                     | 0       |
+|     xor_ln132_57_fu_1403_p2                                                                                                            |     |        | xor_ln132_57  | xor       | auto                     | 0       |
+|     xor_ln131_58_fu_1417_p2                                                                                                            |     |        | xor_ln131_58  | xor       | auto                     | 0       |
+|     xor_ln132_58_fu_1423_p2                                                                                                            |     |        | xor_ln132_58  | xor       | auto                     | 0       |
+|     xor_ln131_59_fu_1437_p2                                                                                                            |     |        | xor_ln131_59  | xor       | auto                     | 0       |
+|     xor_ln132_59_fu_1443_p2                                                                                                            |     |        | xor_ln132_59  | xor       | auto                     | 0       |
+|     xor_ln131_60_fu_1457_p2                                                                                                            |     |        | xor_ln131_60  | xor       | auto                     | 0       |
+|     xor_ln132_60_fu_1463_p2                                                                                                            |     |        | xor_ln132_60  | xor       | auto                     | 0       |
+|     xor_ln131_61_fu_1477_p2                                                                                                            |     |        | xor_ln131_61  | xor       | auto                     | 0       |
+|     xor_ln132_61_fu_1483_p2                                                                                                            |     |        | xor_ln132_61  | xor       | auto                     | 0       |
+|     xor_ln131_62_fu_1497_p2                                                                                                            |     |        | xor_ln131_62  | xor       | auto                     | 0       |
+|     xor_ln132_62_fu_1636_p2                                                                                                            |     |        | xor_ln132_62  | xor       | auto                     | 0       |
+|    + kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_120_2                                                                     | 0   |        |               |           |                          |         |
+|      icmp_ln120_fu_80_p2                                                                                                               |     |        | icmp_ln120    | seteq     | auto                     | 0       |
+|      i_8_fu_86_p2                                                                                                                      |     |        | i_8           | add       | fabric                   | 0       |
+|   + msgHash_32_64_256_32_64_sha256_wrapper_s                                                                                           | 0   |        |               |           |                          |         |
+|    + mergeKipad_32_64_256_64_s                                                                                                         | 0   |        |               |           |                          |         |
+|      mergeKipadLenStrm_din                                                                                                             |     |        | mergeKipadLen | add       | fabric                   | 0       |
+|      add_ln171_fu_161_p2                                                                                                               |     |        | add_ln171     | add       | fabric                   | 0       |
+|     + mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_162_2                                                                                | 0   |        |               |           |                          |         |
+|       icmp_ln162_fu_84_p2                                                                                                              |     |        | icmp_ln162    | seteq     | auto                     | 0       |
+|       i_7_fu_90_p2                                                                                                                     |     |        | i_7           | add       | fabric                   | 0       |
+|     + mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_171_3                                                                                | 0   |        |               |           |                          |         |
+|       icmp_ln171_fu_74_p2                                                                                                              |     |        | icmp_ln171    | seteq     | auto                     | 0       |
+|       add_ln171_fu_79_p2                                                                                                               |     |        | add_ln171     | add       | fabric                   | 0       |
+|    + hash                                                                                                                              | 0   |        |               |           |                          |         |
+|     + sha256_top_32_256_s (grp_sha256_top_32_256_s_fu_32)                                                                              | 0   |        |               |           |                          |         |
+|      + preProcessing (preProcessing_U0)                                                                                                | 0   |        |               |           |                          |         |
+|        icmp_ln95_fu_368_p2                                                                                                             |     |        | icmp_ln95     | setgt     | auto                     | 0       |
+|        select_ln95_fu_374_p3                                                                                                           |     |        | select_ln95   | select    | auto_sel                 | 0       |
+|        blk_num_fu_382_p2                                                                                                               |     |        | blk_num       | add       | fabric                   | 0       |
+|        icmp_ln129_fu_425_p2                                                                                                            |     |        | icmp_ln129    | seteq     | auto                     | 0       |
+|        icmp_ln152_fu_430_p2                                                                                                            |     |        | icmp_ln152    | setlt     | auto                     | 0       |
+|        cmp275_fu_531_p2                                                                                                                |     |        | cmp275        | seteq     | auto                     | 0       |
+|        cmp281_fu_536_p2                                                                                                                |     |        | cmp281        | seteq     | auto                     | 0       |
+|        cmp298_fu_541_p2                                                                                                                |     |        | cmp298        | seteq     | auto                     | 0       |
+|        icmp_ln215_fu_546_p2                                                                                                            |     |        | icmp_ln215    | seteq     | auto                     | 0       |
+|        icmp_ln223_fu_609_p2                                                                                                            |     |        | icmp_ln223    | setne     | auto                     | 0       |
+|        or_ln223_fu_614_p2                                                                                                              |     |        | or_ln223      | or        | auto                     | 0       |
+|        select_ln223_fu_618_p3                                                                                                          |     |        | select_ln223  | select    | auto_sel                 | 0       |
+|       + preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS (grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_272)                 | 0   |        |               |           |                          |         |
+|         icmp_ln101_fu_127_p2                                                                                                           |     |        | icmp_ln101    | seteq     | auto                     | 0       |
+|         j_2_fu_132_p2                                                                                                                  |     |        | j_2           | add       | fabric                   | 0       |
+|       + preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE (grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_281) | 0   |        |               |           |                          |         |
+|         icmp_ln160_fu_338_p2                                                                                                           |     |        | icmp_ln160    | seteq     | auto                     | 0       |
+|         add_ln160_fu_344_p2                                                                                                            |     |        | add_ln160     | add       | fabric                   | 0       |
+|         icmp_ln162_fu_350_p2                                                                                                           |     |        | icmp_ln162    | setlt     | auto                     | 0       |
+|         icmp_ln170_fu_356_p2                                                                                                           |     |        | icmp_ln170    | setgt     | auto                     | 0       |
+|      + generateMsgSchedule (generateMsgSchedule_U0)                                                                                    | 0   |        |               |           |                          |         |
+|        icmp_ln531_fu_282_p2                                                                                                            |     |        | icmp_ln531    | seteq     | auto                     | 0       |
+|        i_fu_287_p2                                                                                                                     |     |        | i             | add       | fabric                   | 0       |
+|       + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16 (grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16_fu_222)       | 0   |        |               |           |                          |         |
+|         icmp_ln542_fu_435_p2                                                                                                           |     |        | icmp_ln542    | seteq     | auto                     | 0       |
+|         add_ln542_fu_441_p2                                                                                                            |     |        | add_ln542     | add       | fabric                   | 0       |
+|         sparsemux_33_4_32_1_1_U61                                                                                                      |     |        | Wt            | sparsemux | compactencoding_dontcare | 0       |
+|       + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64 (grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_260)       | 0   |        |               |           |                          |         |
+|         icmp_ln550_fu_406_p2                                                                                                           |     |        | icmp_ln550    | seteq     | auto                     | 0       |
+|         xor_ln555_fu_537_p2                                                                                                            |     |        | xor_ln555     | xor       | auto                     | 0       |
+|         xor_ln555_1_fu_543_p2                                                                                                          |     |        | xor_ln555_1   | xor       | auto                     | 0       |
+|         xor_ln555_2_fu_549_p2                                                                                                          |     |        | xor_ln555_2   | xor       | auto                     | 0       |
+|         xor_ln555_3_fu_555_p2                                                                                                          |     |        | xor_ln555_3   | xor       | auto                     | 0       |
+|         add_ln555_fu_567_p2                                                                                                            |     |        | add_ln555     | add       | fabric                   | 0       |
+|         t_3_fu_579_p2                                                                                                                  |     |        | t_3           | add       | fabric                   | 0       |
+|      + sha256Digest_256_s (sha256Digest_256_U0)                                                                                        | 0   |        |               |           |                          |         |
+|        icmp_ln677_fu_304_p2                                                                                                            |     |        | icmp_ln677    | seteq     | auto                     | 0       |
+|        n_1_fu_309_p2                                                                                                                   |     |        | n_1           | add       | fabric                   | 0       |
+|       + sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS (grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_274)     | 0   |        |               |           |                          |         |
+|         icmp_ln696_fu_609_p2                                                                                                           |     |        | icmp_ln696    | seteq     | auto                     | 0       |
+|         t_2_fu_615_p2                                                                                                                  |     |        | t_2           | add       | fabric                   | 0       |
+|         xor_ln593_fu_741_p2                                                                                                            |     |        | xor_ln593     | xor       | auto                     | 0       |
+|         and_ln593_fu_763_p2                                                                                                            |     |        | and_ln593     | and       | auto                     | 0       |
+|         and_ln593_1_fu_769_p2                                                                                                          |     |        | and_ln593_1   | and       | auto                     | 0       |
+|         xor_ln593_1_fu_783_p2                                                                                                          |     |        | xor_ln593_1   | xor       | auto                     | 0       |
+|         xor_ln593_2_fu_789_p2                                                                                                          |     |        | xor_ln593_2   | xor       | auto                     | 0       |
+|         xor_ln593_3_fu_795_p2                                                                                                          |     |        | xor_ln593_3   | xor       | auto                     | 0       |
+|         add_ln593_1_fu_801_p2                                                                                                          |     |        | add_ln593_1   | add       | fabric                   | 0       |
+|         add_ln593_fu_813_p2                                                                                                            |     |        | add_ln593     | add       | fabric                   | 0       |
+|         e_2_fu_824_p2                                                                                                                  |     |        | e_2           | add       | fabric                   | 0       |
+|         xor_ln604_fu_830_p2                                                                                                            |     |        | xor_ln604     | xor       | auto                     | 0       |
+|         and_ln604_fu_836_p2                                                                                                            |     |        | and_ln604     | and       | auto                     | 0       |
+|         and_ln604_1_fu_842_p2                                                                                                          |     |        | and_ln604_1   | and       | auto                     | 0       |
+|         xor_ln604_1_fu_864_p2                                                                                                          |     |        | xor_ln604_1   | xor       | auto                     | 0       |
+|         xor_ln604_2_fu_878_p2                                                                                                          |     |        | xor_ln604_2   | xor       | auto                     | 0       |
+|         xor_ln604_3_fu_884_p2                                                                                                          |     |        | xor_ln604_3   | xor       | auto                     | 0       |
+|         sparsemux_129_6_32_1_1_U117                                                                                                    |     |        | Kt_1          | sparsemux | compactencoding_dontcare | 0       |
+|         add_ln702_fu_1280_p2                                                                                                           |     |        | add_ln702     | add       | fabric                   | 0       |
+|         add_ln703_fu_1165_p2                                                                                                           |     |        | add_ln703     | add       | fabric                   | 0       |
+|         add_ln704_fu_1170_p2                                                                                                           |     |        | add_ln704     | add       | fabric                   | 0       |
+|         add_ln705_fu_1175_p2                                                                                                           |     |        | add_ln705     | add       | fabric                   | 0       |
+|         add_ln706_fu_1180_p2                                                                                                           |     |        | add_ln706     | add       | fabric                   | 0       |
+|         add_ln707_fu_1185_p2                                                                                                           |     |        | add_ln707     | add       | fabric                   | 0       |
+|         add_ln708_fu_1190_p2                                                                                                           |     |        | add_ln708     | add       | fabric                   | 0       |
+|         add_ln709_fu_1195_p2                                                                                                           |     |        | add_ln709     | add       | fabric                   | 0       |
+|   + resHash_32_64_256_32_64_sha256_wrapper_s                                                                                           | 0   |        |               |           |                          |         |
+|    + mergeKopad_32_64_256_32_64_s                                                                                                      | 0   |        |               |           |                          |         |
+|     + mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_220_2                                                                             | 0   |        |               |           |                          |         |
+|       icmp_ln220_fu_84_p2                                                                                                              |     |        | icmp_ln220    | seteq     | auto                     | 0       |
+|       i_5_fu_90_p2                                                                                                                     |     |        | i_5           | add       | fabric                   | 0       |
+|     + mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_226_3                                                                             | 0   |        |               |           |                          |         |
+|       icmp_ln226_fu_84_p2                                                                                                              |     |        | icmp_ln226    | seteq     | auto                     | 0       |
+|       i_3_fu_90_p2                                                                                                                     |     |        | i_3           | add       | fabric                   | 0       |
+|    + hash_1                                                                                                                            | 0   |        |               |           |                          |         |
+|     + sha256_top_32_256_s (grp_sha256_top_32_256_s_fu_30)                                                                              | 0   |        |               |           |                          |         |
+|      + preProcessing (preProcessing_U0)                                                                                                | 0   |        |               |           |                          |         |
+|        icmp_ln95_fu_368_p2                                                                                                             |     |        | icmp_ln95     | setgt     | auto                     | 0       |
+|        select_ln95_fu_374_p3                                                                                                           |     |        | select_ln95   | select    | auto_sel                 | 0       |
+|        blk_num_fu_382_p2                                                                                                               |     |        | blk_num       | add       | fabric                   | 0       |
+|        icmp_ln129_fu_425_p2                                                                                                            |     |        | icmp_ln129    | seteq     | auto                     | 0       |
+|        icmp_ln152_fu_430_p2                                                                                                            |     |        | icmp_ln152    | setlt     | auto                     | 0       |
+|        cmp275_fu_531_p2                                                                                                                |     |        | cmp275        | seteq     | auto                     | 0       |
+|        cmp281_fu_536_p2                                                                                                                |     |        | cmp281        | seteq     | auto                     | 0       |
+|        cmp298_fu_541_p2                                                                                                                |     |        | cmp298        | seteq     | auto                     | 0       |
+|        icmp_ln215_fu_546_p2                                                                                                            |     |        | icmp_ln215    | seteq     | auto                     | 0       |
+|        icmp_ln223_fu_609_p2                                                                                                            |     |        | icmp_ln223    | setne     | auto                     | 0       |
+|        or_ln223_fu_614_p2                                                                                                              |     |        | or_ln223      | or        | auto                     | 0       |
+|        select_ln223_fu_618_p3                                                                                                          |     |        | select_ln223  | select    | auto_sel                 | 0       |
+|       + preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS (grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_272)                 | 0   |        |               |           |                          |         |
+|         icmp_ln101_fu_127_p2                                                                                                           |     |        | icmp_ln101    | seteq     | auto                     | 0       |
+|         j_2_fu_132_p2                                                                                                                  |     |        | j_2           | add       | fabric                   | 0       |
+|       + preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE (grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_281) | 0   |        |               |           |                          |         |
+|         icmp_ln160_fu_338_p2                                                                                                           |     |        | icmp_ln160    | seteq     | auto                     | 0       |
+|         add_ln160_fu_344_p2                                                                                                            |     |        | add_ln160     | add       | fabric                   | 0       |
+|         icmp_ln162_fu_350_p2                                                                                                           |     |        | icmp_ln162    | setlt     | auto                     | 0       |
+|         icmp_ln170_fu_356_p2                                                                                                           |     |        | icmp_ln170    | setgt     | auto                     | 0       |
+|      + generateMsgSchedule (generateMsgSchedule_U0)                                                                                    | 0   |        |               |           |                          |         |
+|        icmp_ln531_fu_282_p2                                                                                                            |     |        | icmp_ln531    | seteq     | auto                     | 0       |
+|        i_fu_287_p2                                                                                                                     |     |        | i             | add       | fabric                   | 0       |
+|       + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16 (grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16_fu_222)       | 0   |        |               |           |                          |         |
+|         icmp_ln542_fu_435_p2                                                                                                           |     |        | icmp_ln542    | seteq     | auto                     | 0       |
+|         add_ln542_fu_441_p2                                                                                                            |     |        | add_ln542     | add       | fabric                   | 0       |
+|         sparsemux_33_4_32_1_1_U61                                                                                                      |     |        | Wt            | sparsemux | compactencoding_dontcare | 0       |
+|       + generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64 (grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_260)       | 0   |        |               |           |                          |         |
+|         icmp_ln550_fu_406_p2                                                                                                           |     |        | icmp_ln550    | seteq     | auto                     | 0       |
+|         xor_ln555_fu_537_p2                                                                                                            |     |        | xor_ln555     | xor       | auto                     | 0       |
+|         xor_ln555_1_fu_543_p2                                                                                                          |     |        | xor_ln555_1   | xor       | auto                     | 0       |
+|         xor_ln555_2_fu_549_p2                                                                                                          |     |        | xor_ln555_2   | xor       | auto                     | 0       |
+|         xor_ln555_3_fu_555_p2                                                                                                          |     |        | xor_ln555_3   | xor       | auto                     | 0       |
+|         add_ln555_fu_567_p2                                                                                                            |     |        | add_ln555     | add       | fabric                   | 0       |
+|         t_3_fu_579_p2                                                                                                                  |     |        | t_3           | add       | fabric                   | 0       |
+|      + sha256Digest_256_s (sha256Digest_256_U0)                                                                                        | 0   |        |               |           |                          |         |
+|        icmp_ln677_fu_304_p2                                                                                                            |     |        | icmp_ln677    | seteq     | auto                     | 0       |
+|        n_1_fu_309_p2                                                                                                                   |     |        | n_1           | add       | fabric                   | 0       |
+|       + sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS (grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_274)     | 0   |        |               |           |                          |         |
+|         icmp_ln696_fu_609_p2                                                                                                           |     |        | icmp_ln696    | seteq     | auto                     | 0       |
+|         t_2_fu_615_p2                                                                                                                  |     |        | t_2           | add       | fabric                   | 0       |
+|         xor_ln593_fu_741_p2                                                                                                            |     |        | xor_ln593     | xor       | auto                     | 0       |
+|         and_ln593_fu_763_p2                                                                                                            |     |        | and_ln593     | and       | auto                     | 0       |
+|         and_ln593_1_fu_769_p2                                                                                                          |     |        | and_ln593_1   | and       | auto                     | 0       |
+|         xor_ln593_1_fu_783_p2                                                                                                          |     |        | xor_ln593_1   | xor       | auto                     | 0       |
+|         xor_ln593_2_fu_789_p2                                                                                                          |     |        | xor_ln593_2   | xor       | auto                     | 0       |
+|         xor_ln593_3_fu_795_p2                                                                                                          |     |        | xor_ln593_3   | xor       | auto                     | 0       |
+|         add_ln593_1_fu_801_p2                                                                                                          |     |        | add_ln593_1   | add       | fabric                   | 0       |
+|         add_ln593_fu_813_p2                                                                                                            |     |        | add_ln593     | add       | fabric                   | 0       |
+|         e_2_fu_824_p2                                                                                                                  |     |        | e_2           | add       | fabric                   | 0       |
+|         xor_ln604_fu_830_p2                                                                                                            |     |        | xor_ln604     | xor       | auto                     | 0       |
+|         and_ln604_fu_836_p2                                                                                                            |     |        | and_ln604     | and       | auto                     | 0       |
+|         and_ln604_1_fu_842_p2                                                                                                          |     |        | and_ln604_1   | and       | auto                     | 0       |
+|         xor_ln604_1_fu_864_p2                                                                                                          |     |        | xor_ln604_1   | xor       | auto                     | 0       |
+|         xor_ln604_2_fu_878_p2                                                                                                          |     |        | xor_ln604_2   | xor       | auto                     | 0       |
+|         xor_ln604_3_fu_884_p2                                                                                                          |     |        | xor_ln604_3   | xor       | auto                     | 0       |
+|         sparsemux_129_6_32_1_1_U117                                                                                                    |     |        | Kt_1          | sparsemux | compactencoding_dontcare | 0       |
+|         add_ln702_fu_1280_p2                                                                                                           |     |        | add_ln702     | add       | fabric                   | 0       |
+|         add_ln703_fu_1165_p2                                                                                                           |     |        | add_ln703     | add       | fabric                   | 0       |
+|         add_ln704_fu_1170_p2                                                                                                           |     |        | add_ln704     | add       | fabric                   | 0       |
+|         add_ln705_fu_1175_p2                                                                                                           |     |        | add_ln705     | add       | fabric                   | 0       |
+|         add_ln706_fu_1180_p2                                                                                                           |     |        | add_ln706     | add       | fabric                   | 0       |
+|         add_ln707_fu_1185_p2                                                                                                           |     |        | add_ln707     | add       | fabric                   | 0       |
+|         add_ln708_fu_1190_p2                                                                                                           |     |        | add_ln708     | add       | fabric                   | 0       |
+|         add_ln709_fu_1195_p2                                                                                                           |     |        | add_ln709     | add       | fabric                   | 0       |
++----------------------------------------------------------------------------------------------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-----------------------------------------------------------+--------------+--------+------+------+--------+--------------------+--------+---------+------------------+
+| Name                                                      | Usage        | Type   | BRAM | URAM | Pragma | Variable           | Impl   | Latency | Bitwidth, Depth, |
+|                                                           |              |        |      |      |        |                    |        |         | Banks            |
++-----------------------------------------------------------+--------------+--------+------+------+--------+--------------------+--------+---------+------------------+
+| + test_hmac_sha256                                        |              |        | 88   | 0    |        |                    |        |         |                  |
+|  + hmacDataflow_32_64_256_32_64_sha256_wrapper_s          |              |        | 88   | 0    |        |                    |        |         |                  |
+|    kipadStrm_U                                            | fifo channel | stream |      |      |        | kipadStrm          | lutram | 0       | 512, 4, 1        |
+|    kopadStrm_U                                            | fifo channel | stream |      |      |        | kopadStrm          | lutram | 0       | 512, 4, 1        |
+|    eKipadStrm_U                                           | fifo channel | stream |      |      |        | eKipadStrm         | lutram | 0       | 1, 4, 1          |
+|    kopad2Strm_U                                           | fifo channel | stream |      |      |        | kopad2Strm         | lutram | 0       | 512, 4, 1        |
+|    msgHashStrm_U                                          | fifo channel | stream |      |      |        | msgHashStrm        | lutram | 0       | 256, 4, 1        |
+|    eMsgHashStrm_U                                         | fifo channel | stream |      |      |        | eMsgHashStrm       | lutram | 0       | 1, 4, 1          |
+|   + msgHash_32_64_256_32_64_sha256_wrapper_s              |              |        | 45   | 0    |        |                    |        |         |                  |
+|     mergeKipadStrm_U                                      | fifo channel | stream | 2    |      |        | mergeKipadStrm     | bram   | 0       | 32, 128, 1       |
+|     mergeKipadLenStrm_U                                   | fifo channel | stream |      |      |        | mergeKipadLenStrm  | lutram | 0       | 64, 4, 1         |
+|     eMergeKipadLenStrm_U                                  | fifo channel | stream |      |      |        | eMergeKipadLenStrm | lutram | 0       | 1, 4, 1          |
+|    + hash                                                 |              |        | 43   | 0    |        |                    |        |         |                  |
+|     + sha256_top_32_256_s (grp_sha256_top_32_256_s_fu_32) |              |        | 43   | 0    |        |                    |        |         |                  |
+|       blk_strm_U                                          | fifo channel | stream | 29   |      |        | blk_strm           | bram   | 0       | 512, 64, 1       |
+|       nblk_strm_U                                         | fifo channel | stream | 4    |      |        | nblk_strm          | bram   | 0       | 64, 64, 1        |
+|       end_nblk_strm_U                                     | fifo channel | stream |      |      |        | end_nblk_strm      | srl    | 0       | 1, 64, 1         |
+|       nblk_strm1_U                                        | fifo channel | stream | 4    |      |        | nblk_strm1         | bram   | 0       | 64, 64, 1        |
+|       end_nblk_strm1_U                                    | fifo channel | stream |      |      |        | end_nblk_strm1     | srl    | 0       | 1, 64, 1         |
+|       nblk_strm2_U                                        | fifo channel | stream | 4    |      |        | nblk_strm2         | bram   | 0       | 64, 64, 1        |
+|       end_nblk_strm2_U                                    | fifo channel | stream |      |      |        | end_nblk_strm2     | srl    | 0       | 1, 64, 1         |
+|       w_strm_U                                            | fifo channel | stream | 2    |      |        | w_strm             | bram   | 0       | 32, 128, 1       |
+|   + resHash_32_64_256_32_64_sha256_wrapper_s              |              |        | 43   | 0    |        |                    |        |         |                  |
+|     mergeKopadStrm_U                                      | fifo channel | stream |      |      |        | mergeKopadStrm     | lutram | 0       | 32, 4, 1         |
+|     mergeKopadLenStrm_U                                   | fifo channel | stream |      |      |        | mergeKopadLenStrm  | lutram | 0       | 64, 4, 1         |
+|     eMergeKopadLenStrm_U                                  | fifo channel | stream |      |      |        | eMergeKopadLenStrm | lutram | 0       | 1, 4, 1          |
+|    + hash_1                                               |              |        | 43   | 0    |        |                    |        |         |                  |
+|     + sha256_top_32_256_s (grp_sha256_top_32_256_s_fu_30) |              |        | 43   | 0    |        |                    |        |         |                  |
+|       blk_strm_U                                          | fifo channel | stream | 29   |      |        | blk_strm           | bram   | 0       | 512, 64, 1       |
+|       nblk_strm_U                                         | fifo channel | stream | 4    |      |        | nblk_strm          | bram   | 0       | 64, 64, 1        |
+|       end_nblk_strm_U                                     | fifo channel | stream |      |      |        | end_nblk_strm      | srl    | 0       | 1, 64, 1         |
+|       nblk_strm1_U                                        | fifo channel | stream | 4    |      |        | nblk_strm1         | bram   | 0       | 64, 64, 1        |
+|       end_nblk_strm1_U                                    | fifo channel | stream |      |      |        | end_nblk_strm1     | srl    | 0       | 1, 64, 1         |
+|       nblk_strm2_U                                        | fifo channel | stream | 4    |      |        | nblk_strm2         | bram   | 0       | 64, 64, 1        |
+|       end_nblk_strm2_U                                    | fifo channel | stream |      |      |        | end_nblk_strm2     | srl    | 0       | 1, 64, 1         |
+|       w_strm_U                                            | fifo channel | stream | 2    |      |        | w_strm             | bram   | 0       | 32, 128, 1       |
++-----------------------------------------------------------+--------------+--------+------+------+--------+--------------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++--------------+--------------------------------------------------+--------------------------------------------------------------------+----------------------------------------------------------------------------+
+| Type         | Options                                          | Location                                                           | Messages                                                                   |
++--------------+--------------------------------------------------+--------------------------------------------------------------------+----------------------------------------------------------------------------+
+| resource     | variable = eKeyStrm core = FIFO_LUTRAM           | ../../../include/xf_security/hmac.hpp:91 in kpadhash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = keyLenStrm core = FIFO_LUTRAM         | ../../../include/xf_security/hmac.hpp:94 in kpadhash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = keyHashStrm core = FIFO_LUTRAM        | ../../../include/xf_security/hmac.hpp:97 in kpadhash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = ekeyHashStrm core = FIFO_LUTRAM       | ../../../include/xf_security/hmac.hpp:100 in kpadhash              | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = mergeKipadStrm core = FIFO_BRAM       | ../../../include/xf_security/hmac.hpp:192 in msghash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = mergeKipadLenStrm core = FIFO_LUTRAM  | ../../../include/xf_security/hmac.hpp:195 in msghash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = eMergeKipadLenStrm core = FIFO_LUTRAM | ../../../include/xf_security/hmac.hpp:198 in msghash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = mergeKopadStrm core = FIFO_LUTRAM     | ../../../include/xf_security/hmac.hpp:245 in reshash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = mergeKopadLenStrm core = FIFO_LUTRAM  | ../../../include/xf_security/hmac.hpp:248 in reshash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = eMergeKopadLenStrm core = FIFO_LUTRAM | ../../../include/xf_security/hmac.hpp:251 in reshash               | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = eKipadStrm core = FIFO_LUTRAM         | ../../../include/xf_security/hmac.hpp:269 in hmacdataflow          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = kipadStrm core = FIFO_LUTRAM          | ../../../include/xf_security/hmac.hpp:273 in hmacdataflow          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = kopadStrm core = FIFO_LUTRAM          | ../../../include/xf_security/hmac.hpp:276 in hmacdataflow          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = kopad2Strm core = FIFO_LUTRAM         | ../../../include/xf_security/hmac.hpp:279 in hmacdataflow          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = msgHashStrm core = FIFO_LUTRAM        | ../../../include/xf_security/hmac.hpp:283 in hmacdataflow          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| resource     | variable = eMsgHashStrm core = FIFO_LUTRAM       | ../../../include/xf_security/hmac.hpp:286 in hmacdataflow          | 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead |
+| bind_storage | variable=K type=rom_2p impl=bram                 | ../../../include/xf_security/sha224_256.hpp:643 in sha256digest, K | Unsuported scalar variable on pragma 'Resource/Bind_Storage', ignore it.   |
++--------------+--------------------------------------------------+--------------------------------------------------------------------+----------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+-----------------------------------------+---------------------------------------------------------------------------+
+| Type            | Options                                 | Location                                                                  |
++-----------------+-----------------------------------------+---------------------------------------------------------------------------+
+| pipeline        | II = 1                                  | ../../../include/xf_security/hmac.hpp:58 in genpad                        |
+| unroll          |                                         | ../../../include/xf_security/hmac.hpp:65 in genpad                        |
+| unroll          |                                         | ../../../include/xf_security/hmac.hpp:70 in genpad                        |
+| dataflow        |                                         | ../../../include/xf_security/hmac.hpp:87 in kpadhash                      |
+| stream          | variable = eKeyStrm depth = 4           | ../../../include/xf_security/hmac.hpp:90 in kpadhash                      |
+| stream          | variable = keyLenStrm depth = 4         | ../../../include/xf_security/hmac.hpp:93 in kpadhash                      |
+| stream          | variable = keyHashStrm depth = 4        | ../../../include/xf_security/hmac.hpp:96 in kpadhash                      |
+| stream          | variable = ekeyHashStrm depth = 4       | ../../../include/xf_security/hmac.hpp:99 in kpadhash                      |
+| pipeline        | II = 1                                  | ../../../include/xf_security/hmac.hpp:121 in kpad                         |
+| unroll          |                                         | ../../../include/xf_security/hmac.hpp:130 in kpad                         |
+| pipeline        | II = 1                                  | ../../../include/xf_security/hmac.hpp:163 in mergekipad                   |
+| pipeline        | II = 1                                  | ../../../include/xf_security/hmac.hpp:172 in mergekipad                   |
+| dataflow        |                                         | ../../../include/xf_security/hmac.hpp:188 in msghash                      |
+| stream          | variable = mergeKipadStrm depth = 128   | ../../../include/xf_security/hmac.hpp:191 in msghash                      |
+| stream          | variable = mergeKipadLenStrm depth = 4  | ../../../include/xf_security/hmac.hpp:194 in msghash                      |
+| stream          | variable = eMergeKipadLenStrm depth = 4 | ../../../include/xf_security/hmac.hpp:197 in msghash                      |
+| pipeline        | II = 1                                  | ../../../include/xf_security/hmac.hpp:221 in mergekopad                   |
+| pipeline        | II = 1                                  | ../../../include/xf_security/hmac.hpp:227 in mergekopad                   |
+| dataflow        |                                         | ../../../include/xf_security/hmac.hpp:241 in reshash                      |
+| stream          | variable = mergeKopadStrm depth = 4     | ../../../include/xf_security/hmac.hpp:244 in reshash                      |
+| stream          | variable = mergeKopadLenStrm depth = 4  | ../../../include/xf_security/hmac.hpp:247 in reshash                      |
+| stream          | variable = eMergeKopadLenStrm depth = 4 | ../../../include/xf_security/hmac.hpp:250 in reshash                      |
+| dataflow        |                                         | ../../../include/xf_security/hmac.hpp:266 in hmacdataflow                 |
+| stream          | variable = eKipadStrm depth = 4         | ../../../include/xf_security/hmac.hpp:268 in hmacdataflow                 |
+| stream          | variable = kipadStrm depth = 4          | ../../../include/xf_security/hmac.hpp:272 in hmacdataflow                 |
+| stream          | variable = kopadStrm depth = 4          | ../../../include/xf_security/hmac.hpp:275 in hmacdataflow                 |
+| stream          | variable = kopad2Strm depth = 4         | ../../../include/xf_security/hmac.hpp:278 in hmacdataflow                 |
+| stream          | variable = msgHashStrm depth = 4        | ../../../include/xf_security/hmac.hpp:282 in hmacdataflow                 |
+| stream          | variable = eMsgHashStrm depth = 4       | ../../../include/xf_security/hmac.hpp:285 in hmacdataflow                 |
+| pipeline        | II = 16                                 | ../../../include/xf_security/sha224_256.hpp:102 in preprocessing          |
+| loop_tripcount  | min = 0 max = 1                         | ../../../include/xf_security/sha224_256.hpp:103 in preprocessing          |
+| array_partition | variable = b0.M complete                | ../../../include/xf_security/sha224_256.hpp:106 in preprocessing          |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:110 in preprocessing          |
+| array_partition | variable = b.M complete                 | ../../../include/xf_security/sha224_256.hpp:134 in preprocessing          |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:141 in preprocessing          |
+| array_partition | variable = b.M complete                 | ../../../include/xf_security/sha224_256.hpp:157 in preprocessing          |
+| pipeline        |                                         | ../../../include/xf_security/sha224_256.hpp:161 in preprocessing          |
+| array_partition | variable = b.M complete                 | ../../../include/xf_security/sha224_256.hpp:210 in preprocessing          |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:214 in preprocessing          |
+| array_partition | variable = b1.M complete                | ../../../include/xf_security/sha224_256.hpp:255 in preprocessing          |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:258 in preprocessing          |
+| pipeline        | II = 16                                 | ../../../include/xf_security/sha224_256.hpp:306 in preprocessing          |
+| loop_tripcount  | min = 0 max = 1                         | ../../../include/xf_security/sha224_256.hpp:307 in preprocessing          |
+| array_partition | variable = b0.M complete                | ../../../include/xf_security/sha224_256.hpp:310 in preprocessing          |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:315 in preprocessing          |
+| array_partition | variable = b.M complete                 | ../../../include/xf_security/sha224_256.hpp:348 in preprocessing          |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:355 in preprocessing          |
+| array_partition | variable = b.M complete                 | ../../../include/xf_security/sha224_256.hpp:372 in preprocessing          |
+| pipeline        |                                         | ../../../include/xf_security/sha224_256.hpp:376 in preprocessing          |
+| array_partition | variable = b1.M complete                | ../../../include/xf_security/sha224_256.hpp:476 in preprocessing          |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:479 in preprocessing          |
+| loop_tripcount  | min = 1 max = 1                         | ../../../include/xf_security/sha224_256.hpp:507 in dup_strm               |
+| pipeline        | II = 1                                  | ../../../include/xf_security/sha224_256.hpp:508 in dup_strm               |
+| latency         | max = 65                                | ../../../include/xf_security/sha224_256.hpp:532 in generatemsgschedule    |
+| array_partition | variable = blk.M complete               | ../../../include/xf_security/sha224_256.hpp:535 in generatemsgschedule    |
+| array_partition | variable = W complete                   | ../../../include/xf_security/sha224_256.hpp:539 in generatemsgschedule    |
+| pipeline        | II = 1                                  | ../../../include/xf_security/sha224_256.hpp:543 in generatemsgschedule    |
+| pipeline        | II = 1                                  | ../../../include/xf_security/sha224_256.hpp:551 in generatemsgschedule    |
+| inline          |                                         | ../../../include/xf_security/sha224_256.hpp:582 in sha256_iter_opt        |
+| array_partition | variable = K complete                   | ../../../include/xf_security/sha224_256.hpp:642 in sha256digest           |
+| array_partition | variable = H complete                   | ../../../include/xf_security/sha224_256.hpp:653 in sha256digest           |
+| loop_tripcount  | min = 1 max = 1                         | ../../../include/xf_security/sha224_256.hpp:678 in sha256digest           |
+| latency         | max = 65                                | ../../../include/xf_security/sha224_256.hpp:679 in sha256digest           |
+| pipeline        | II = 1                                  | ../../../include/xf_security/sha224_256.hpp:697 in sha256digest           |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:717 in sha256digest           |
+| unroll          |                                         | ../../../include/xf_security/sha224_256.hpp:733 in sha256digest           |
+| dataflow        |                                         | ../../../include/xf_security/sha224_256.hpp:766 in sha256_top             |
+| stream          | variable = blk_strm depth = 64          | ../../../include/xf_security/sha224_256.hpp:769 in sha256_top             |
+| bind_storage    | variable=blk_strm type=fifo impl=bram   | ../../../include/xf_security/sha224_256.hpp:770 in sha256_top, blk_strm   |
+| stream          | variable = nblk_strm depth = 64         | ../../../include/xf_security/sha224_256.hpp:774 in sha256_top             |
+| bind_storage    | variable=nblk_strm type=fifo impl=bram  | ../../../include/xf_security/sha224_256.hpp:775 in sha256_top, nblk_strm  |
+| stream          | variable = nblk_strm1 depth = 64        | ../../../include/xf_security/sha224_256.hpp:777 in sha256_top             |
+| bind_storage    | variable=nblk_strm1 type=fifo impl=bram | ../../../include/xf_security/sha224_256.hpp:778 in sha256_top, nblk_strm1 |
+| stream          | variable = nblk_strm2 depth = 64        | ../../../include/xf_security/sha224_256.hpp:780 in sha256_top             |
+| bind_storage    | variable=nblk_strm2 type=fifo impl=bram | ../../../include/xf_security/sha224_256.hpp:781 in sha256_top, nblk_strm2 |
+| stream          | variable = end_nblk_strm depth = 64     | ../../../include/xf_security/sha224_256.hpp:785 in sha256_top             |
+| stream          | variable = end_nblk_strm1 depth = 64    | ../../../include/xf_security/sha224_256.hpp:787 in sha256_top             |
+| stream          | variable = end_nblk_strm2 depth = 64    | ../../../include/xf_security/sha224_256.hpp:789 in sha256_top             |
+| stream          | variable = w_strm depth = 128           | ../../../include/xf_security/sha224_256.hpp:793 in sha256_top             |
+| bind_storage    | variable=w_strm type=fifo impl=bram     | ../../../include/xf_security/sha224_256.hpp:794 in sha256_top, w_strm     |
+| stream          | variable = keyStrm depth = 128          | test.cpp:214 in main                                                      |
+| stream          | variable = lenKeyStrm depth = 128       | test.cpp:216 in main                                                      |
+| stream          | variable = msgStrm depth = 128          | test.cpp:218 in main                                                      |
+| stream          | variable = lenMsgStrm depth = 128       | test.cpp:220 in main                                                      |
+| stream          | variable = endLenStrm depth = 128       | test.cpp:222 in main                                                      |
+| stream          | variable = hshStrm depth = 128          | test.cpp:224 in main                                                      |
+| stream          | variable = endHshStrm depth = 128       | test.cpp:226 in main                                                      |
++-----------------+-----------------------------------------+---------------------------------------------------------------------------+
+
+

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<autopilotfilemapping:AutoPilotFileMapping xmlns:autopilotfilemapping="www.autoesl.com/autopilotfilemapping">
+  <source>
+    <originFiles name="Makefile" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\Makefile"/>
+    <originFiles name="SUBMISSION_GUIDE_Linux.md" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\SUBMISSION_GUIDE_Linux.md"/>
+    <originFiles name="SUBMISSION_GUIDE_Windows.md" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\SUBMISSION_GUIDE_Windows.md"/>
+    <originFiles name="description.json" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\description.json"/>
+    <originFiles name="gld.dat" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\gld.dat"/>
+    <originFiles name="hls_config.tmpl" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\hls_config.tmpl"/>
+    <originFiles name="run_hls.tcl" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\run_hls.tcl"/>
+    <originFiles name="test.cpp" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\test.cpp"/>
+  </source>
+  <testbench>
+    <originFiles name="Makefile" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\Makefile"/>
+    <originFiles name="SUBMISSION_GUIDE_Linux.md" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\SUBMISSION_GUIDE_Linux.md"/>
+    <originFiles name="SUBMISSION_GUIDE_Windows.md" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\SUBMISSION_GUIDE_Windows.md"/>
+    <originFiles name="description.json" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\description.json"/>
+    <originFiles name="gld.dat" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\gld.dat"/>
+    <originFiles name="hls_config.tmpl" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\hls_config.tmpl"/>
+    <originFiles name="run_hls.tcl" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\run_hls.tcl"/>
+    <originFiles name="test.cpp" path="D:\hlstrack2025-master\security\L1\tests\hmac\sha256\test.cpp"/>
+  </testbench>
+</autopilotfilemapping:AutoPilotFileMapping>

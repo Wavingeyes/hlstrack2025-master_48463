@@ -1,0 +1,30 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../../tests/hmac/sha256/test.cpp in release mode
+csim.mk:74: recipe for target 'obj/test.o' failed
+In file included from E:/Xilinx/Vivado/2019.2/include/floating_point_v7_0_bitacc_cmodel.h:143:0,
+                 from E:/Xilinx/Vivado/2019.2/include/hls_fpo.h:186,
+                 from E:/Xilinx/Vivado/2019.2/include/hls_half.h:44,
+                 from E:/Xilinx/Vivado/2019.2/include/etc/ap_private.h:90,
+                 from E:/Xilinx/Vivado/2019.2/include/ap_common.h:641,
+                 from E:/Xilinx/Vivado/2019.2/include/ap_int.h:54,
+                 from ../../../../../tests/hmac/sha256/test.cpp:40:
+E:/Xilinx/Vivado/2019.2/include/gmp.h:62:0: warning: "__GMP_LIBGMP_DLL" redefined
+ #define __GMP_LIBGMP_DLL  0
+ 
+In file included from E:/Xilinx/Vivado/2019.2/include/hls_fpo.h:186:0,
+                 from E:/Xilinx/Vivado/2019.2/include/hls_half.h:44,
+                 from E:/Xilinx/Vivado/2019.2/include/etc/ap_private.h:90,
+                 from E:/Xilinx/Vivado/2019.2/include/ap_common.h:641,
+                 from E:/Xilinx/Vivado/2019.2/include/ap_int.h:54,
+                 from ../../../../../tests/hmac/sha256/test.cpp:40:
+E:/Xilinx/Vivado/2019.2/include/floating_point_v7_0_bitacc_cmodel.h:135:0: note: this is the location of the previous definition
+ #define __GMP_LIBGMP_DLL 1
+ 
+../../../../../tests/hmac/sha256/test.cpp:42:32: fatal error: xf_security/hmac.hpp: No such file or directory
+ #include "xf_security/hmac.hpp"
+                                ^
+compilation terminated.
+make: *** [obj/test.o] Error 1
+ERR: [SIM 100] CSim file generation failed: compilation error(s).
+INFO: [SIM 3] *************** CSIM finish ***************
